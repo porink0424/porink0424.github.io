@@ -1,85 +1,95 @@
 import { Language } from '@/app/_constants/language'
 import { SECTION_EXPERIENCES } from '@/app/_contents/SectionExperiences'
 import { parseText } from '@/app/_utils/parseText'
-import { Text, Title, Stack, Image, SimpleGrid, AspectRatio, Box, Paper } from '@mantine/core'
 import React from 'react'
+import SectionHeading from '../SectionHeading'
+import { ArrowUpRightIcon } from '../icons'
 
 type Props = {
   language: Language
-  sectionRef: React.RefObject<HTMLDivElement>
+  sectionRef: React.RefObject<HTMLElement>
 }
 
 function SectionExperiences({ language, sectionRef }: Props) {
   return (
-    <Stack gap={48} ref={sectionRef} id='Experiences'>
-      <Title order={1} className='!text-5xl'>
-        Experiences
-      </Title>
+    <section ref={sectionRef} id='Experiences' className='scroll-mt-24 py-16 sm:py-20'>
+      <div className='space-y-12'>
+        <SectionHeading>Experiences</SectionHeading>
 
-      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing={8}>
-        {SECTION_EXPERIENCES.main[language].map(({ title, content }, index) => (
-          <Stack key={index} gap={8}>
-            <AspectRatio ratio={16 / 9}>
-              <Box
-                component='a'
+        <div className='space-y-6'>
+          <h3 className='text-lg font-medium'>Featured Work</h3>
+          <div className='grid gap-x-6 gap-y-10 sm:grid-cols-2'>
+            {SECTION_EXPERIENCES.main[language].map(({ title, content }, index) => (
+              <a
+                key={index}
                 href={SECTION_EXPERIENCES.main.common[index].link}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='rounded-md overflow-hidden border border-[black] relative'
+                className='group block'
               >
-                <Image
-                  src={SECTION_EXPERIENCES.main.common[index].src}
-                  alt={SECTION_EXPERIENCES.main.common[index].alt}
-                  className='transition-transform duration-[0.5s] ease-[ease] hover:scale-110 min-w-full min-h-full'
-                />
-                <Box className='absolute bottom-3 !w-[calc(100%-2rem)] text-center bg-white rounded-full text-sm border border-[black] pointer-events-none font-bold'>
+                <div className='aspect-video overflow-hidden rounded-lg border border-line'>
+                  <img
+                    src={SECTION_EXPERIENCES.main.common[index].src}
+                    alt={SECTION_EXPERIENCES.main.common[index].alt}
+                    className='h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                  />
+                </div>
+                <p className='mt-3 flex items-center gap-1 text-[15px] font-medium transition-colors group-hover:text-accent'>
                   {title}
-                </Box>
-              </Box>
-            </AspectRatio>
-            <Text size='sm'>{content}</Text>
-          </Stack>
-        ))}
-      </SimpleGrid>
+                  <ArrowUpRightIcon
+                    size={14}
+                    className='text-fg-subtle transition-colors group-hover:text-accent'
+                  />
+                </p>
+                <p className='mt-1 text-sm leading-6 text-fg-muted'>{content}</p>
+              </a>
+            ))}
+          </div>
+        </div>
 
-      {[
-        {
-          subSection: 'Internship',
-          data: SECTION_EXPERIENCES.internship[language],
-        },
-        {
-          subSection: 'Part-Time Job',
-          data: SECTION_EXPERIENCES.partTimeJob[language],
-        },
-        {
-          subSection: 'Personal Projects',
-          data: SECTION_EXPERIENCES.personalProjects[language],
-        },
-        {
-          subSection: 'Educational Projects',
-          data: SECTION_EXPERIENCES.educationalProjects[language],
-        },
-        {
-          subSection: 'Hackathon',
-          data: SECTION_EXPERIENCES.hackathon[language],
-        },
-      ].map(({ subSection, data }, subSectionIndex) => (
-        <Stack key={subSectionIndex} gap={20}>
-          <Title order={2} className='!text-3xl'>
-            {subSection}
-          </Title>
-          {data.map(({ title, period, content }, index) => (
-            <Paper key={index} shadow='md' p='md' withBorder>
-              <Title order={5}>{title}</Title>
-              <Text size='sm' c='dimmed' mb={`${content.length > 0 ? 'md' : ''}`}>
-                {period}
-              </Text>
-              <Text>{parseText(content)}</Text>
-            </Paper>
-          ))}
-        </Stack>
-      ))}
-    </Stack>
+        {[
+          {
+            subSection: 'Internship',
+            data: SECTION_EXPERIENCES.internship[language],
+          },
+          {
+            subSection: 'Part-Time Job',
+            data: SECTION_EXPERIENCES.partTimeJob[language],
+          },
+          {
+            subSection: 'Personal Projects',
+            data: SECTION_EXPERIENCES.personalProjects[language],
+          },
+          {
+            subSection: 'Educational Projects',
+            data: SECTION_EXPERIENCES.educationalProjects[language],
+          },
+          {
+            subSection: 'Hackathon',
+            data: SECTION_EXPERIENCES.hackathon[language],
+          },
+        ].map(({ subSection, data }, subSectionIndex) => (
+          <div key={subSectionIndex} className='space-y-2'>
+            <h3 className='text-lg font-medium'>{subSection}</h3>
+            <ul className='divide-y divide-line'>
+              {data.map(({ title, period, content }, index) => (
+                <li key={index} className='space-y-1 py-4'>
+                  <div className='flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between'>
+                    <p className='text-[15px] font-medium'>{title}</p>
+                    <p className='text-sm text-fg-subtle tabular-nums sm:shrink-0 sm:pl-4'>
+                      {period}
+                    </p>
+                  </div>
+                  {content.length > 0 && (
+                    <p className='text-sm leading-6 text-fg-muted'>{parseText(content)}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 

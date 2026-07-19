@@ -1,49 +1,47 @@
 import { Language } from '@/app/_constants/language'
 import { SECTION_RESEARCH } from '@/app/_contents/SectionResearch'
 import { parseText } from '@/app/_utils/parseText'
-import { Text, Title, Stack } from '@mantine/core'
 import React from 'react'
+import SectionHeading from '../SectionHeading'
 
 type Props = {
   language: Language
-  sectionRef: React.RefObject<HTMLDivElement>
+  sectionRef: React.RefObject<HTMLElement>
 }
 
 function SectionResearch({ language, sectionRef }: Props) {
   return (
-    <Stack gap={48} ref={sectionRef} id='Research'>
-      <Title order={1} className='!text-5xl'>
-        Research
-      </Title>
+    <section ref={sectionRef} id='Research' className='scroll-mt-24 py-16 sm:py-20'>
+      <div className='space-y-12'>
+        <SectionHeading>Research</SectionHeading>
 
-      {[
-        {
-          subSection: 'Interest',
-          data: SECTION_RESEARCH.interest[language],
-        },
-        {
-          subSection: 'Publications',
-          data: SECTION_RESEARCH.publications[language],
-        },
-      ].map(({ subSection, data }, subSectionIndex) => (
-        <Stack key={subSectionIndex} gap={20}>
-          <Title order={2} className='!text-3xl'>
-            {subSection}
-          </Title>
+        {[
+          {
+            subSection: 'Interest',
+            data: SECTION_RESEARCH.interest[language],
+          },
+          {
+            subSection: 'Publications',
+            data: SECTION_RESEARCH.publications[language],
+          },
+        ].map(({ subSection, data }, subSectionIndex) => (
+          <div key={subSectionIndex} className='space-y-6'>
+            <h3 className='text-lg font-medium'>{subSection}</h3>
 
-          {data.map(({ title, contents }, index) => (
-            <Stack key={index} gap={14} className='!ml-6'>
-              <Title order={5} className='!text-md'>
-                {title}
-              </Title>
-              {contents.map((content, contentIndex) => (
-                <Text key={contentIndex}>{parseText(content)}</Text>
-              ))}
-            </Stack>
-          ))}
-        </Stack>
-      ))}
-    </Stack>
+            {data.map(({ title, contents }, index) => (
+              <div key={index} className='space-y-2'>
+                <p className='text-[15px] font-medium leading-7'>{title}</p>
+                {contents.map((content, contentIndex) => (
+                  <p key={contentIndex} className='text-sm leading-6 text-fg-muted'>
+                    {parseText(content)}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 

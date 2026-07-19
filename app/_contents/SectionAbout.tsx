@@ -1,4 +1,3 @@
-import { BrandCpp, Mist, School, Terminal2 } from 'tabler-icons-react'
 import { LANGUAGES } from '../_constants/language'
 import { LINK } from '../_constants/link'
 
@@ -62,12 +61,6 @@ export const SECTION_ABOUT = {
     ],
   },
   skills: {
-    icons: [
-      <Terminal2 size={30} />,
-      <School size={30} />,
-      <BrandCpp size={30} />,
-      <Mist size={30} />,
-    ],
     [LANGUAGES.EN]: [
       {
         title: 'As a developer,',
