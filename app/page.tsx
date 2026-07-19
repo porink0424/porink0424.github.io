@@ -1,9 +1,6 @@
 'use client'
 
-import { Box, Space } from '@mantine/core'
-import useScrollSpy from 'react-use-scrollspy'
-import { useEffect, useRef } from 'react'
-import { useViewportSize } from '@mantine/hooks'
+import { useEffect, useMemo, useRef } from 'react'
 import { useAtom, useSetAtom } from 'jotai'
 import { useSearchParams } from 'next/navigation'
 import SectionTop from './_components/sections/SectionTop'
@@ -13,11 +10,12 @@ import SectionExperiences from './_components/sections/SectionExperiences'
 import SectionResearch from './_components/sections/SectionResearch'
 import SectionHobby from './_components/sections/SectionHobby'
 import ScrollToTopButton from './_components/ScrollToTopButton'
+import Reveal from './_components/Reveal'
 import { LANGUAGES, Language } from './_constants/language'
 import { PARAMS } from './_constants/params'
+import { useScrollSpy } from './_hooks/useScrollSpy'
 
 export default function Home() {
-  const { height } = useViewportSize()
   const setActiveSection = useSetAtom(activeSectionAtom)
   const [language, setLanguage] = useAtom(languageAtom)
   const searchParams = useSearchParams()
@@ -31,16 +29,15 @@ export default function Home() {
     }
   }, [searchParams, setLanguage])
 
-  const sectionRefs = [
-    useRef<HTMLDivElement>(null),
-    useRef<HTMLDivElement>(null),
-    useRef<HTMLDivElement>(null),
-    useRef<HTMLDivElement>(null),
-  ]
-  const activeSection = useScrollSpy({
-    sectionElementRefs: sectionRefs,
-    offsetPx: -height / 2,
-  })
+  const aboutRef = useRef<HTMLElement>(null)
+  const experiencesRef = useRef<HTMLElement>(null)
+  const researchRef = useRef<HTMLElement>(null)
+  const hobbyRef = useRef<HTMLElement>(null)
+  const sectionRefs = useMemo(
+    () => [aboutRef, experiencesRef, researchRef, hobbyRef],
+    [],
+  )
+  const activeSection = useScrollSpy(sectionRefs)
 
   useEffect(() => {
     if (activeSection === undefined) return
@@ -49,18 +46,21 @@ export default function Home() {
 
   return (
     <>
-      <Box maw={720} className='mx-[2%] md:mx-auto'>
+      <div className='mx-auto max-w-2xl px-6'>
         <SectionTop />
-        <Space h={60} />
-        <SectionAbout sectionRef={sectionRefs[0]} language={language} />
-        <Space h={100} />
-        <SectionExperiences sectionRef={sectionRefs[1]} language={language} />
-        <Space h={100} />
-        <SectionResearch sectionRef={sectionRefs[2]} language={language} />
-        <Space h={100} />
-        <SectionHobby sectionRef={sectionRefs[3]} language={language} />
-        <Space h={100} />
-      </Box>
+        <Reveal>
+          <SectionAbout sectionRef={aboutRef} language={language} />
+        </Reveal>
+        <Reveal>
+          <SectionExperiences sectionRef={experiencesRef} language={language} />
+        </Reveal>
+        <Reveal>
+          <SectionResearch sectionRef={researchRef} language={language} />
+        </Reveal>
+        <Reveal>
+          <SectionHobby sectionRef={hobbyRef} language={language} />
+        </Reveal>
+      </div>
       <ScrollToTopButton />
     </>
   )

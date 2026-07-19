@@ -1,44 +1,34 @@
 import { Language } from '@/app/_constants/language'
 import { SECTION_HOBBY } from '@/app/_contents/SectionHobby'
 import { parseText } from '@/app/_utils/parseText'
-import {
-  Title,
-  Stack,
-  Accordion,
-  AccordionItem,
-  AccordionControl,
-  AccordionPanel,
-} from '@mantine/core'
 import React from 'react'
+import SectionHeading from '../SectionHeading'
+import { ChevronDownIcon } from '../icons'
 
 type Props = {
   language: Language
-  sectionRef: React.RefObject<HTMLDivElement>
+  sectionRef: React.RefObject<HTMLElement>
 }
 
 function SectionHobby({ language, sectionRef }: Props) {
   return (
-    <Stack gap={48} ref={sectionRef} id='Hobby'>
-      <Title order={1} className='!text-5xl'>
-        Hobby
-      </Title>
+    <section ref={sectionRef} id='Hobby' className='scroll-mt-24 py-10 sm:py-12'>
+      <div className='space-y-8'>
+        <SectionHeading>Hobby</SectionHeading>
 
-      <Accordion multiple className='px-4'>
-        {SECTION_HOBBY.main[language].map(({ title, content }, index) => (
-          <AccordionItem key={index} value={title}>
-            <AccordionControl
-              icon={SECTION_HOBBY.main.icons[index]}
-              classNames={{
-                icon: 'text-3xl',
-              }}
-            >
-              {title}
-            </AccordionControl>
-            <AccordionPanel>{parseText(content)}</AccordionPanel>
-          </AccordionItem>
-        ))}
-      </Accordion>
-    </Stack>
+        <div className='border-t border-line'>
+          {SECTION_HOBBY.main[language].map(({ title, content }, index) => (
+            <details key={index} className='group border-b border-line'>
+              <summary className='flex cursor-pointer list-none items-center justify-between py-3 text-[15px] font-medium [&::-webkit-details-marker]:hidden'>
+                {title}
+                <ChevronDownIcon className='shrink-0 text-fg-subtle transition-transform duration-300 group-open:rotate-180' />
+              </summary>
+              <p className='pb-4 text-[15px] leading-7 text-fg-muted'>{parseText(content)}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 

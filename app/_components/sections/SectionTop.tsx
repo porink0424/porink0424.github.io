@@ -1,37 +1,36 @@
 'use client'
 
-import { Box, Overlay, Image, Avatar, Title, Text, AspectRatio } from '@mantine/core'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import SnsIcons from '../SnsIcons'
 
 function SectionTop() {
-  return (
-    <>
-      <Box className='absolute top-0 left-0 w-full -z-10'>
-        <Image src='/sword.jpg' alt='sword' className='w-full object-cover' opacity={0.5} />
-        <Overlay
-          color='white'
-          gradient='linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 1) 100%)'
-        />
-      </Box>
+  const [mounted, setMounted] = useState(false)
 
-      <AspectRatio ratio={3 / 2}>
-        <Box className='h-full flex justify-between items-center m-auto !flex-col sm:!flex-row'>
-          <Avatar
-            src='/top.jpg'
-            alt="Daichi Kato's Icon"
-            className='!w-[100px] !h-[100px] sm:!w-[150px] sm:!h-[150px] mb-2 sm:mb-0 sm:!mr-7'
-          />
-          <Box>
-            <Title order={1} className='!text-2xl sm:!text-5xl text-center sm:text-left'>
-              Daichi Kato
-            </Title>
-            <Text className='!text-sm sm:!text-base text-center sm:text-left'>
-              Software Engineer at Preferred Networks, Tokyo
-            </Text>
-          </Box>
-        </Box>
-      </AspectRatio>
-    </>
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  return (
+    <section className='-mt-16 flex min-h-screen flex-col justify-center py-16'>
+      <div
+        className={`transition-[opacity,transform] duration-700 ease-out ${
+          mounted ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+        }`}
+      >
+        <img
+          src='/top.jpg'
+          alt='Daichi Kato'
+          className='h-20 w-20 rounded-full border border-line object-cover sm:h-24 sm:w-24'
+        />
+        <h1 className='mt-6 text-4xl font-semibold tracking-tight sm:text-6xl'>Daichi Kato</h1>
+        <p className='mt-3 text-base text-fg-muted sm:text-lg'>
+          Software Engineer at Preferred Networks, Tokyo
+        </p>
+        <div className='mt-6'>
+          <SnsIcons />
+        </div>
+      </div>
+    </section>
   )
 }
 

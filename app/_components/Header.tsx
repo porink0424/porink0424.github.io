@@ -1,148 +1,75 @@
 'use client'
 
-import {
-  AppShellHeader,
-  Image,
-  Box,
-  UnstyledButton,
-  Text,
-  Group,
-  Divider,
-  Menu,
-  MenuTarget,
-  MenuDropdown,
-  MenuLabel,
-  MenuItem,
-  Burger,
-} from '@mantine/core'
 import { useAtom, useAtomValue } from 'jotai'
-import { Language as LanguageIcon } from 'tabler-icons-react'
-import { useMediaQuery, useWindowScroll } from '@mantine/hooks'
-import React, { useCallback, useMemo } from 'react'
-import { useRouter } from 'next/navigation'
-import { activeSectionAtom, languageAtom, menuOpenAtom } from '../_stores/atoms'
-import { LANGUAGES_DISPLAY } from '../_constants/language'
-
-function Icon() {
-  const [_, scrollTo] = useWindowScroll()
-
-  return (
-    <Box
-      component='button'
-      onClick={() => {
-        scrollTo({ y: 0 })
-      }}
-    >
-      <Image w={48} h={48} src='/top.jpg' alt='icon' radius='100%' className='border border-gray' />
-    </Box>
-  )
-}
-
-function LanguageButton() {
-  const language = useAtomValue(languageAtom)
-  const router = useRouter()
-
-  return useMemo(
-    () => (
-      <Menu shadow='md' width={120} transitionProps={{ transition: 'rotate-right', duration: 150 }}>
-        <MenuTarget>
-          <UnstyledButton className='!bg-gray-200 flex items-center justify-around !py-[2px] !pl-3 !pr-4 !mr-4 rounded-full'>
-            <LanguageIcon width={20} height={20} className='mr-1' />
-            <Text fw={600} size='xs' mr={10}>
-              {LANGUAGES_DISPLAY[language]}
-            </Text>
-            <Box className='inline-block w-[8px] h-[8px] -translate-y-0.5 rotate-45 border-black border-b border-r' />
-          </UnstyledButton>
-        </MenuTarget>
-
-        <MenuDropdown>
-          <MenuLabel>Language</MenuLabel>
-          {Object.entries(LANGUAGES_DISPLAY).map(([languageKey, languageDisplay]) => (
-            <MenuItem
-              key={languageKey}
-              onClick={() => {
-                router.push(`?lang=${languageKey}`)
-              }}
-            >
-              {languageDisplay}
-            </MenuItem>
-          ))}
-        </MenuDropdown>
-      </Menu>
-    ),
-    [language, router],
-  )
-}
+import React, { useCallback } from 'react'
+import { activeSectionAtom, menuOpenAtom } from '../_stores/atoms'
+import { SECTIONS } from '../_constants/sections'
+import { useScrolled } from '../_hooks/useScrolled'
+import LanguageSwitcher from './LanguageSwitcher'
+import { MenuIcon } from './icons'
 
 function Header() {
   const activeSection = useAtomValue(activeSectionAtom)
   const [open, setOpen] = useAtom(menuOpenAtom)
-  const isMobile = useMediaQuery('(max-width: 768px)')
-  const isSmallMobile = useMediaQuery('(max-width: 480px)')
+  const scrolled = useScrolled()
 
-  const toggleOpen = useCallback(() => {
-    setOpen((prev) => !prev)
+  const openMenu = useCallback(() => {
+    setOpen(true)
   }, [setOpen])
 
-  return useMemo(
-    () => (
-      <AppShellHeader
-        withBorder={false}
-        className='!bg-transparent flex items-center justify-center'
-      >
-        <Box className='w-[97%] h-[60px] bg-gray-50 border border-[black] rounded-full flex items-center justify-between'>
-          {
-            // eslint-disable-next-line no-nested-ternary
-            isMobile === undefined ? null : isMobile ? (
-              <Box w='100%' pos='relative'>
-                <Group w='100%' justify='space-between'>
-                  <Burger opened={open} onClick={toggleOpen} className='ml-4' />
-                  <LanguageButton />
-                </Group>
-                {!isSmallMobile && (
-                  <Box
-                    pos='absolute'
-                    top='50%'
-                    left='50%'
-                    className='-translate-x-1/2 -translate-y-1/2'
-                  >
-                    <Icon />
-                  </Box>
-                )}
-              </Box>
-            ) : (
-              <>
-                <Group gap={8} align='center' className='ml-4'>
-                  <Icon />
-                  <LanguageButton />
-                </Group>
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-40 bg-white/80 backdrop-blur transition-colors ${
+        scrolled ? 'border-b border-line' : 'border-b border-transparent'
+      }`}
+    >
+      <div className='mx-auto flex h-16 max-w-2xl items-center justify-between px-6'>
+        <button
+          type='button'
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
+          className='flex items-center gap-3'
+        >
+          <img
+            src='/top.jpg'
+            alt='Daichi Kato'
+            className='h-9 w-9 rounded-full border border-line object-cover'
+          />
+          <span className='text-sm font-semibold tracking-tight'>Daichi Kato</span>
+        </button>
 
-                <Group gap={0} align='center' className='mr-8 h-[46px]'>
-                  {['About', 'Experiences', 'Research', 'Hobby'].map((text, index) => (
-                    <Group gap={0} h='100%' key={text}>
-                      {index > 0 && <Divider h='100%' orientation='vertical' />}
-                      <Text
-                        fw={500}
-                        size='sm'
-                        component='a'
-                        c={activeSection !== index ? 'dimmed' : ''}
-                        href={`#${text}`}
-                        className={`h-full !px-2 flex items-center transition-[background-color,color] duration-[0.3s] hover:bg-gray-200 ${
-                          activeSection === index ? 'bg-gray-200' : ''
-                        }`}
-                      >
-                        {text}
-                      </Text>
-                    </Group>
-                  ))}
-                </Group>
-              </>
-            )
-          }
-        </Box>
-      </AppShellHeader>
-    ),
-    [activeSection, isMobile, isSmallMobile, open, toggleOpen],
+        <div className='flex items-center gap-4'>
+          <nav className='hidden items-center gap-1 md:flex'>
+            {SECTIONS.map((text, index) => (
+              <a
+                key={text}
+                href={`#${text}`}
+                className={`relative px-2.5 py-1.5 text-sm transition-colors hover:text-fg ${
+                  activeSection === index
+                    ? 'text-fg after:absolute after:inset-x-2.5 after:-bottom-px after:h-px after:bg-fg'
+                    : 'text-fg-subtle'
+                }`}
+              >
+                {text}
+              </a>
+            ))}
+          </nav>
+
+          <LanguageSwitcher />
+
+          <button
+            type='button'
+            aria-label='Open menu'
+            aria-expanded={open}
+            onClick={openMenu}
+            className='text-fg-muted transition-colors hover:text-fg md:hidden'
+          >
+            <MenuIcon />
+          </button>
+        </div>
+      </div>
+    </header>
   )
 }
 

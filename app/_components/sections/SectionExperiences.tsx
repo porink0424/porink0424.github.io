@@ -1,85 +1,57 @@
 import { Language } from '@/app/_constants/language'
 import { SECTION_EXPERIENCES } from '@/app/_contents/SectionExperiences'
 import { parseText } from '@/app/_utils/parseText'
-import { Text, Title, Stack, Image, SimpleGrid, AspectRatio, Box, Paper } from '@mantine/core'
 import React from 'react'
+import SectionHeading from '../SectionHeading'
 
 type Props = {
   language: Language
-  sectionRef: React.RefObject<HTMLDivElement>
+  sectionRef: React.RefObject<HTMLElement>
 }
 
 function SectionExperiences({ language, sectionRef }: Props) {
   return (
-    <Stack gap={48} ref={sectionRef} id='Experiences'>
-      <Title order={1} className='!text-5xl'>
-        Experiences
-      </Title>
+    <section ref={sectionRef} id='Experiences' className='scroll-mt-24 py-10 sm:py-12'>
+      <div className='space-y-8'>
+        <SectionHeading>Experiences</SectionHeading>
 
-      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing={8}>
-        {SECTION_EXPERIENCES.main[language].map(({ title, content }, index) => (
-          <Stack key={index} gap={8}>
-            <AspectRatio ratio={16 / 9}>
-              <Box
-                component='a'
-                href={SECTION_EXPERIENCES.main.common[index].link}
-                target='_blank'
-                rel='noopener noreferrer'
-                className='rounded-md overflow-hidden border border-[black] relative'
-              >
-                <Image
-                  src={SECTION_EXPERIENCES.main.common[index].src}
-                  alt={SECTION_EXPERIENCES.main.common[index].alt}
-                  className='transition-transform duration-[0.5s] ease-[ease] hover:scale-110 min-w-full min-h-full'
-                />
-                <Box className='absolute bottom-3 !w-[calc(100%-2rem)] text-center bg-white rounded-full text-sm border border-[black] pointer-events-none font-bold'>
-                  {title}
-                </Box>
-              </Box>
-            </AspectRatio>
-            <Text size='sm'>{content}</Text>
-          </Stack>
+        {[
+          {
+            subSection: 'Experience',
+            data: SECTION_EXPERIENCES.experience[language],
+          },
+          {
+            subSection: 'Honors & Awards',
+            data: SECTION_EXPERIENCES.awards[language],
+          },
+          {
+            subSection: 'Projects',
+            data: SECTION_EXPERIENCES.projects[language],
+          },
+        ].map(({ subSection, data }, subSectionIndex) => (
+          <div key={subSectionIndex} className='space-y-2'>
+            <h3 className='text-lg font-medium'>{subSection}</h3>
+            <ul className='divide-y divide-line'>
+              {data.map(({ title, period, content }, index) => (
+                <li key={index} className='space-y-1 py-3'>
+                  <div className='flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between'>
+                    <p className='text-[15px] font-medium'>{title}</p>
+                    {period.length > 0 && (
+                      <p className='text-sm text-fg-subtle tabular-nums sm:shrink-0 sm:pl-4'>
+                        {period}
+                      </p>
+                    )}
+                  </div>
+                  {content.length > 0 && (
+                    <p className='text-sm leading-6 text-fg-muted'>{parseText(content)}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </SimpleGrid>
-
-      {[
-        {
-          subSection: 'Internship',
-          data: SECTION_EXPERIENCES.internship[language],
-        },
-        {
-          subSection: 'Part-Time Job',
-          data: SECTION_EXPERIENCES.partTimeJob[language],
-        },
-        {
-          subSection: 'Personal Projects',
-          data: SECTION_EXPERIENCES.personalProjects[language],
-        },
-        {
-          subSection: 'Educational Projects',
-          data: SECTION_EXPERIENCES.educationalProjects[language],
-        },
-        {
-          subSection: 'Hackathon',
-          data: SECTION_EXPERIENCES.hackathon[language],
-        },
-      ].map(({ subSection, data }, subSectionIndex) => (
-        <Stack key={subSectionIndex} gap={20}>
-          <Title order={2} className='!text-3xl'>
-            {subSection}
-          </Title>
-          {data.map(({ title, period, content }, index) => (
-            <Paper key={index} shadow='md' p='md' withBorder>
-              <Title order={5}>{title}</Title>
-              <Text size='sm' c='dimmed' mb={`${content.length > 0 ? 'md' : ''}`}>
-                {period}
-              </Text>
-              <Text>{parseText(content)}</Text>
-            </Paper>
-          ))}
-        </Stack>
-      ))}
-    </Stack>
+      </div>
+    </section>
   )
 }
 

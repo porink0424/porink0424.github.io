@@ -1,76 +1,66 @@
 import { Language } from '@/app/_constants/language'
 import { SECTION_ABOUT } from '@/app/_contents/SectionAbout'
-import { Text, Title, Stack, List, ListItem, Timeline, TimelineItem, Box } from '@mantine/core'
 import React from 'react'
-import { Point } from 'tabler-icons-react'
 import { parseText } from '@/app/_utils/parseText'
 import SnsIcons from '../SnsIcons'
+import SectionHeading from '../SectionHeading'
 
 type Props = {
   language: Language
-  sectionRef: React.RefObject<HTMLDivElement>
+  sectionRef: React.RefObject<HTMLElement>
 }
 
 function SectionAbout({ language, sectionRef }: Props) {
   return (
-    <Stack gap={48} ref={sectionRef} id='About'>
-      <Title order={1} className='!text-5xl'>
-        About
-      </Title>
+    <section ref={sectionRef} id='About' className='scroll-mt-24 py-10 sm:py-12'>
+      <div className='space-y-8'>
+        <SectionHeading>About</SectionHeading>
 
-      <Stack gap={20}>
-        <Title order={2} className='!text-3xl'>
-          Profile
-        </Title>
-
-        <List withPadding>
-          {SECTION_ABOUT.profile[language].map((text, index) => (
-            <ListItem icon={<Point />} key={index} className='flex items-center'>
-              {parseText(text)}
-            </ListItem>
-          ))}
-        </List>
-
-        <Box className='ml-4'>
+        <div className='space-y-4'>
+          <h3 className='text-lg font-medium'>Profile</h3>
+          <ul className='space-y-2 text-[15px] leading-7 text-fg-muted'>
+            {SECTION_ABOUT.profile[language].map((text, index) => (
+              <li key={index}>{parseText(text)}</li>
+            ))}
+          </ul>
           <SnsIcons />
-        </Box>
-      </Stack>
+        </div>
 
-      <Stack gap={20}>
-        <Title order={2} className='!text-3xl'>
-          History
-        </Title>
+        <div className='space-y-4'>
+          <h3 className='text-lg font-medium'>History</h3>
+          <ol className='divide-y divide-line'>
+            {SECTION_ABOUT.history[language].map(({ title, period }, index) => (
+              <li
+                key={index}
+                className='grid grid-cols-1 py-2.5 sm:grid-cols-[10.5rem,1fr] sm:gap-4'
+              >
+                <span className='text-sm leading-7 text-fg-subtle tabular-nums'>{period}</span>
+                <span className='text-[15px] leading-7'>{title}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-        <Timeline active={100} lineWidth={4} bulletSize={24} className='ml-4'>
-          {SECTION_ABOUT.history[language].map(({ title, period }, index) => (
-            <TimelineItem key={index} title={title}>
-              <Text size='sm'>{period}</Text>
-            </TimelineItem>
+        <div className='space-y-6'>
+          <h3 className='text-lg font-medium'>Skills</h3>
+          {SECTION_ABOUT.skills[language].map(({ title, items }, index) => (
+            <div key={index} className='space-y-2'>
+              <p className='text-[15px] font-medium'>{title}</p>
+              <ul className='flex flex-wrap gap-2'>
+                {items.map((item, itemIndex) => (
+                  <li
+                    key={itemIndex}
+                    className='rounded-full border border-line px-3 py-1 text-sm text-fg-muted'
+                  >
+                    {parseText(item)}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </Timeline>
-      </Stack>
-
-      <Stack gap={20}>
-        <Title order={2} className='!text-3xl'>
-          Skills
-        </Title>
-
-        {SECTION_ABOUT.skills[language].map(({ title, items }, index) => (
-          <List key={index} withPadding>
-            <ListItem icon={SECTION_ABOUT.skills.icons[index]}>
-              <Text fw={600} size='lg'>
-                {title}
-              </Text>
-            </ListItem>
-            <List withPadding className='!ml-7'>
-              {items.map((item, itemIndex) => (
-                <ListItem key={itemIndex}>{parseText(item)}</ListItem>
-              ))}
-            </List>
-          </List>
-        ))}
-      </Stack>
-    </Stack>
+        </div>
+      </div>
+    </section>
   )
 }
 

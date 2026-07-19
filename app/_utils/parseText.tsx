@@ -1,5 +1,3 @@
-import { Text } from '@mantine/core'
-
 const reflectBrAndBold = (text: string) => {
   const ret = []
 
@@ -7,22 +5,12 @@ const reflectBrAndBold = (text: string) => {
   let tmpText = ''
   while (i < text.length) {
     if (text[i] === '\n') {
-      if (tmpText.length > 0)
-        ret.push(
-          <Text component='span' key={`reflectBrAndBold-${i - 1}`}>
-            {tmpText}
-          </Text>,
-        )
+      if (tmpText.length > 0) ret.push(<span key={`reflectBrAndBold-${i - 1}`}>{tmpText}</span>)
       ret.push(<br key={`reflectBrAndBold-${i}`} />)
       tmpText = ''
       i += 1
     } else if (text[i] === '*' && text[i + 1] === '*') {
-      if (tmpText.length > 0)
-        ret.push(
-          <Text component='span' key={`reflectBrAndBold-${i - 1}`}>
-            {tmpText}
-          </Text>,
-        )
+      if (tmpText.length > 0) ret.push(<span key={`reflectBrAndBold-${i - 1}`}>{tmpText}</span>)
       tmpText = ''
       i += 2
       while (text[i] !== '*' || text[i + 1] !== '*') {
@@ -31,9 +19,9 @@ const reflectBrAndBold = (text: string) => {
       }
       if (tmpText.length > 0)
         ret.push(
-          <Text component='span' fw={700} key={`reflectBrAndBold-${i - 1}`}>
+          <strong className='font-semibold text-fg' key={`reflectBrAndBold-${i - 1}`}>
             {tmpText}
-          </Text>,
+          </strong>,
         )
       tmpText = ''
       i += 2
@@ -42,12 +30,7 @@ const reflectBrAndBold = (text: string) => {
       i += 1
     }
   }
-  if (tmpText.length > 0)
-    ret.push(
-      <Text component='span' key={`reflectBrAndBold-${i}`}>
-        {tmpText}
-      </Text>,
-    )
+  if (tmpText.length > 0) ret.push(<span key={`reflectBrAndBold-${i}`}>{tmpText}</span>)
 
   return ret
 }
@@ -68,30 +51,22 @@ export const parseText = (text: string) => {
   Array.from(matches).forEach((match) => {
     if (match.index === undefined) return
     ret.push(
-      <Text key={`parseText-1-${index}`} component='span'>
-        {reflectBrAndBold(text.slice(index, match.index))}
-      </Text>,
+      <span key={`parseText-1-${index}`}>{reflectBrAndBold(text.slice(index, match.index))}</span>,
     )
     index = match.index + match[0].length
     ret.push(
-      <Text
+      <a
         key={`parseText-2-${match.index}`}
-        component='a'
-        td='underline'
-        c='blue'
+        className='text-accent underline underline-offset-4 decoration-accent/30 hover:decoration-accent transition-colors'
         href={match[2]}
         target='_blank'
         rel='noopener noreferrer'
       >
         {match[1]}
-      </Text>,
+      </a>,
     )
   })
   if (text.slice(index).length > 0)
-    ret.push(
-      <Text key={`parseText-3-${index}`} component='span'>
-        {reflectBrAndBold(text.slice(index))}
-      </Text>,
-    )
+    ret.push(<span key={`parseText-3-${index}`}>{reflectBrAndBold(text.slice(index))}</span>)
   return ret
 }

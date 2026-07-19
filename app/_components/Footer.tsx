@@ -1,39 +1,28 @@
-'use client'
-
-import { Box, Flex, Space, Stack, Text } from '@mantine/core'
-import { useElementSize } from '@mantine/hooks'
-import React, { useMemo } from 'react'
+import React from 'react'
 import SnsIcons from './SnsIcons'
+import { SECTIONS } from '../_constants/sections'
 
 function Footer() {
-  const { ref, height } = useElementSize()
+  return (
+    <footer className='border-t border-line bg-bg-subtle'>
+      <div className='mx-auto flex max-w-2xl flex-col items-center gap-5 px-6 py-10'>
+        <nav className='flex flex-wrap items-center justify-center gap-x-8 gap-y-2'>
+          {SECTIONS.map((text) => (
+            <a
+              key={text}
+              href={`#${text}`}
+              className='text-sm text-fg-muted transition-colors hover:text-fg'
+            >
+              {text}
+            </a>
+          ))}
+        </nav>
 
-  return useMemo(
-    () => (
-      <>
-        <Box ref={ref} w='100%' pos='fixed' bottom={0} className='bg-gray-200'>
-          <Stack align='center' py={120}>
-            <Flex className='flex-col sm:flex-row items-center gap-2 sm:gap-12 mb-4'>
-              {['About', 'Experiences', 'Research', 'Hobby'].map((text, index) => (
-                <Text fw={600} component='a' href={`#${text}`} size='lg' key={index}>
-                  {text}
-                </Text>
-              ))}
-            </Flex>
+        <SnsIcons />
 
-            <Box mb={32}>
-              <SnsIcons />
-            </Box>
-
-            <Text size='sm' className='text-center'>
-              © Copyright 2023-2025 Daichi Kato.
-            </Text>
-          </Stack>
-        </Box>
-        <Space h={height} />
-      </>
-    ),
-    [height, ref],
+        <p className='text-xs text-fg-subtle'>© Copyright 2023-2025 Daichi Kato.</p>
+      </div>
+    </footer>
   )
 }
 

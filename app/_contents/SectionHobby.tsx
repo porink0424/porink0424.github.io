@@ -3,7 +3,6 @@ import { LINK } from '../_constants/link'
 
 export const SECTION_HOBBY = {
   main: {
-    icons: ['🎮', '🪐', '🤾🏻‍♂️', '🍜'],
     [LANGUAGES.EN]: [
       {
         title: 'Games, Anime, Manga',
