@@ -12,11 +12,11 @@ type Props = {
 
 function SectionAbout({ language, sectionRef }: Props) {
   return (
-    <section ref={sectionRef} id='About' className='scroll-mt-24 py-16 sm:py-20'>
-      <div className='space-y-12'>
+    <section ref={sectionRef} id='About' className='scroll-mt-24 py-10 sm:py-12'>
+      <div className='space-y-8'>
         <SectionHeading>About</SectionHeading>
 
-        <div className='space-y-5'>
+        <div className='space-y-4'>
           <h3 className='text-lg font-medium'>Profile</h3>
           <ul className='space-y-2 text-[15px] leading-7 text-fg-muted'>
             {SECTION_ABOUT.profile[language].map((text, index) => (
@@ -26,11 +26,14 @@ function SectionAbout({ language, sectionRef }: Props) {
           <SnsIcons />
         </div>
 
-        <div className='space-y-5'>
+        <div className='space-y-4'>
           <h3 className='text-lg font-medium'>History</h3>
           <ol className='divide-y divide-line'>
             {SECTION_ABOUT.history[language].map(({ title, period }, index) => (
-              <li key={index} className='grid grid-cols-1 py-3 sm:grid-cols-[10.5rem,1fr] sm:gap-4'>
+              <li
+                key={index}
+                className='grid grid-cols-1 py-2.5 sm:grid-cols-[10.5rem,1fr] sm:gap-4'
+              >
                 <span className='text-sm leading-7 text-fg-subtle tabular-nums'>{period}</span>
                 <span className='text-[15px] leading-7'>{title}</span>
               </li>
@@ -38,10 +41,10 @@ function SectionAbout({ language, sectionRef }: Props) {
           </ol>
         </div>
 
-        <div className='space-y-8'>
+        <div className='space-y-6'>
           <h3 className='text-lg font-medium'>Skills</h3>
           {SECTION_ABOUT.skills[language].map(({ title, items }, index) => (
-            <div key={index} className='space-y-3'>
+            <div key={index} className='space-y-2'>
               <p className='text-[15px] font-medium'>{title}</p>
               <ul className='flex flex-wrap gap-2'>
                 {items.map((item, itemIndex) => (

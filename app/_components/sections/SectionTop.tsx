@@ -11,7 +11,7 @@ function SectionTop() {
   }, [])
 
   return (
-    <section className='flex min-h-[70vh] flex-col justify-center py-16'>
+    <section className='py-16 sm:py-24'>
       <div
         className={`transition-[opacity,transform] duration-700 ease-out ${
           mounted ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
@@ -22,11 +22,11 @@ function SectionTop() {
           alt='Daichi Kato'
           className='h-20 w-20 rounded-full border border-line object-cover sm:h-24 sm:w-24'
         />
-        <h1 className='mt-8 text-4xl font-semibold tracking-tight sm:text-6xl'>Daichi Kato</h1>
-        <p className='mt-4 text-base text-fg-muted sm:text-lg'>
+        <h1 className='mt-6 text-4xl font-semibold tracking-tight sm:text-6xl'>Daichi Kato</h1>
+        <p className='mt-3 text-base text-fg-muted sm:text-lg'>
           Software Engineer at Preferred Networks, Tokyo
         </p>
-        <div className='mt-8'>
+        <div className='mt-6'>
           <SnsIcons />
         </div>
       </div>

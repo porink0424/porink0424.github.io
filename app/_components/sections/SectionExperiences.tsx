@@ -12,13 +12,13 @@ type Props = {
 
 function SectionExperiences({ language, sectionRef }: Props) {
   return (
-    <section ref={sectionRef} id='Experiences' className='scroll-mt-24 py-16 sm:py-20'>
-      <div className='space-y-12'>
+    <section ref={sectionRef} id='Experiences' className='scroll-mt-24 py-10 sm:py-12'>
+      <div className='space-y-8'>
         <SectionHeading>Experiences</SectionHeading>
 
-        <div className='space-y-6'>
+        <div className='space-y-4'>
           <h3 className='text-lg font-medium'>Featured Work</h3>
-          <div className='grid gap-x-6 gap-y-10 sm:grid-cols-2'>
+          <div className='grid gap-x-6 gap-y-8 sm:grid-cols-2'>
             {SECTION_EXPERIENCES.main[language].map(({ title, content }, index) => (
               <a
                 key={index}
@@ -73,7 +73,7 @@ function SectionExperiences({ language, sectionRef }: Props) {
             <h3 className='text-lg font-medium'>{subSection}</h3>
             <ul className='divide-y divide-line'>
               {data.map(({ title, period, content }, index) => (
-                <li key={index} className='space-y-1 py-4'>
+                <li key={index} className='space-y-1 py-3'>
                   <div className='flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between'>
                     <p className='text-[15px] font-medium'>{title}</p>
                     <p className='text-sm text-fg-subtle tabular-nums sm:shrink-0 sm:pl-4'>

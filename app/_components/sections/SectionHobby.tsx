@@ -12,18 +12,18 @@ type Props = {
 
 function SectionHobby({ language, sectionRef }: Props) {
   return (
-    <section ref={sectionRef} id='Hobby' className='scroll-mt-24 py-16 sm:py-20'>
-      <div className='space-y-12'>
+    <section ref={sectionRef} id='Hobby' className='scroll-mt-24 py-10 sm:py-12'>
+      <div className='space-y-8'>
         <SectionHeading>Hobby</SectionHeading>
 
         <div className='border-t border-line'>
           {SECTION_HOBBY.main[language].map(({ title, content }, index) => (
             <details key={index} className='group border-b border-line'>
-              <summary className='flex cursor-pointer list-none items-center justify-between py-4 text-[15px] font-medium [&::-webkit-details-marker]:hidden'>
+              <summary className='flex cursor-pointer list-none items-center justify-between py-3 text-[15px] font-medium [&::-webkit-details-marker]:hidden'>
                 {title}
                 <ChevronDownIcon className='shrink-0 text-fg-subtle transition-transform duration-300 group-open:rotate-180' />
               </summary>
-              <p className='pb-5 text-[15px] leading-7 text-fg-muted'>{parseText(content)}</p>
+              <p className='pb-4 text-[15px] leading-7 text-fg-muted'>{parseText(content)}</p>
             </details>
           ))}
         </div>

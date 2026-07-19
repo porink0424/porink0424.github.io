@@ -5,7 +5,7 @@ import { SECTIONS } from '../_constants/sections'
 function Footer() {
   return (
     <footer className='border-t border-line bg-bg-subtle'>
-      <div className='mx-auto flex max-w-2xl flex-col items-center gap-8 px-6 py-16'>
+      <div className='mx-auto flex max-w-2xl flex-col items-center gap-5 px-6 py-10'>
         <nav className='flex flex-wrap items-center justify-center gap-x-8 gap-y-2'>
           {SECTIONS.map((text) => (
             <a

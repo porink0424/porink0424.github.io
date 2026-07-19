@@ -11,8 +11,8 @@ type Props = {
 
 function SectionResearch({ language, sectionRef }: Props) {
   return (
-    <section ref={sectionRef} id='Research' className='scroll-mt-24 py-16 sm:py-20'>
-      <div className='space-y-12'>
+    <section ref={sectionRef} id='Research' className='scroll-mt-24 py-10 sm:py-12'>
+      <div className='space-y-8'>
         <SectionHeading>Research</SectionHeading>
 
         {[
@@ -25,7 +25,7 @@ function SectionResearch({ language, sectionRef }: Props) {
             data: SECTION_RESEARCH.publications[language],
           },
         ].map(({ subSection, data }, subSectionIndex) => (
-          <div key={subSectionIndex} className='space-y-6'>
+          <div key={subSectionIndex} className='space-y-4'>
             <h3 className='text-lg font-medium'>{subSection}</h3>
 
             {data.map(({ title, contents }, index) => (
