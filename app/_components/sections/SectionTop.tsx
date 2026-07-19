@@ -11,7 +11,7 @@ function SectionTop() {
   }, [])
 
   return (
-    <section className='py-16 sm:py-24'>
+    <section className='-mt-16 flex min-h-screen flex-col justify-center py-16'>
       <div
         className={`transition-[opacity,transform] duration-700 ease-out ${
           mounted ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'

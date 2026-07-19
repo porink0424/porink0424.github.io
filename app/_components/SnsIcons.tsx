@@ -1,15 +1,15 @@
 import React from 'react'
 import { LINK } from '../_constants/link'
-import { GitHubIcon, LinkedInIcon, QiitaIcon, XIcon } from './icons'
+import { GitHubIcon, GoogleScholarIcon, LinkedInIcon, XIcon } from './icons'
 
 function SnsIcons() {
   return (
     <div className='flex items-center gap-5'>
       {[
         { link: LINK.GITHUB, label: 'GitHub', Icon: GitHubIcon },
-        { link: LINK.QIITA, label: 'Qiita', Icon: QiitaIcon },
         { link: LINK.TWITTER, label: 'X', Icon: XIcon },
         { link: LINK.LINKEDIN, label: 'LinkedIn', Icon: LinkedInIcon },
+        { link: LINK.GOOGLE_SCHOLAR, label: 'Google Scholar', Icon: GoogleScholarIcon },
       ].map(({ link, label, Icon }) => (
         <a
           key={label}
