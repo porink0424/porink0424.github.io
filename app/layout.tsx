@@ -6,6 +6,7 @@ import Header from './_components/Header'
 import Footer from './_components/Footer'
 import Providers from './providers'
 import Menu from './_components/Menu'
+import { inter, notoSansJp } from './_utils/fonts'
 
 export const metadata: Metadata = {
   title: 'Daichi Kato',
@@ -25,7 +26,7 @@ function PageLayout({ children }: { children: React.ReactNode }) {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='ja'>
+    <html lang='ja' className={`${inter.variable} ${notoSansJp.variable}`}>
       <head>
         <meta charSet='utf-8' />
         <ColorSchemeScript />
