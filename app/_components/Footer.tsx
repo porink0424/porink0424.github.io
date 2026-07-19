@@ -20,7 +20,7 @@ function Footer() {
 
         <SnsIcons />
 
-        <p className='text-xs text-fg-subtle'>© Copyright 2023-2025 Daichi Kato.</p>
+        <p className='text-xs text-fg-subtle'>© 2023–{new Date().getFullYear()} Daichi Kato</p>
       </div>
     </footer>
   )

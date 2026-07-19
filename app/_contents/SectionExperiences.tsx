@@ -25,7 +25,7 @@ export const SECTION_EXPERIENCES = {
       {
         title: '株式会社Preferred Networks — ソフトウェアエンジニア',
         period: '2025/04 ~ 現在',
-        content: `PFNの研究由来のAI技術をクライアント向けプロダクトに落とし込むフルスタックエンジニアとして、研究者・エンジニア・ビジネスチームと協働しています。2023年夏のインターン、2024〜2025年のパートタイムを経て入社しました。代表的な仕事:\n・**PreferredAI Work Suite**: Optunaベースの社内フレームワーク上に、ユーザーのAccept/Rejectのフィードバックだけで複数のLLMブロックのプロンプトを最適化できる機能を設計・開発しました。[(技術ブログ)](${LINK.PFN_BLOG_WORK_SUITE})\n・**Optuna / Optuna-dashboard**: PFNのOSS最適化ライブラリに継続的にコントリビュートしています。[(技術ブログ ja)](${LINK.PFN_BLOG_FREE_THREADING}) [(en)](${LINK.OPTUNA_MEDIUM_FREE_THREADING})\n・**4D Scan向けカメラ制御アプリ**: インターン時に、多数の異機種カメラを一括制御する「Camera番長」を、ベンダー非依存のプラガブルなアーキテクチャで開発しました。[(技術ブログ)](${LINK.PFN_BLOG})`,
+        content: `PFNの研究由来のAI技術をクライアント向けプロダクトに落とし込むフルスタックエンジニアとして、研究者・エンジニア・ビジネスチームと協働しています。2023年夏のインターン、2024〜2025年のパートタイムを経て入社しました。\n・**PreferredAI Work Suite**: Optunaベースの社内フレームワーク上に、ユーザーのAccept/Rejectのフィードバックだけで複数のLLMブロックのプロンプトを最適化できる機能を設計・開発しました。[(技術ブログ)](${LINK.PFN_BLOG_WORK_SUITE})\n・**Optuna / Optuna-dashboard**: PFNのOSS最適化ライブラリに継続的にコントリビュートしています。[(技術ブログ ja)](${LINK.PFN_BLOG_FREE_THREADING}) [(en)](${LINK.OPTUNA_MEDIUM_FREE_THREADING})\n・**4D Scan向けカメラ制御アプリ**: インターン時に、多数の異機種カメラを一括制御する「Camera番長」を、ベンダー非依存のプラガブルなアーキテクチャで開発しました。[(技術ブログ)](${LINK.PFN_BLOG})`,
       },
       {
         title: '株式会社ベンド — フルスタックエンジニア（インターン）',
