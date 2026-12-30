@@ -1,1 +1,1 @@
-export const SECTIONS = ['About', 'Experiences', 'Research', 'Hobby'] as const
+export const SECTIONS = ['About', 'Research', 'Hobby'] as const

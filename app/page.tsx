@@ -6,7 +6,6 @@ import { useSearchParams } from 'next/navigation'
 import SectionTop from './_components/sections/SectionTop'
 import { activeSectionAtom, languageAtom } from './_stores/atoms'
 import SectionAbout from './_components/sections/SectionAbout'
-import SectionExperiences from './_components/sections/SectionExperiences'
 import SectionResearch from './_components/sections/SectionResearch'
 import SectionHobby from './_components/sections/SectionHobby'
 import ScrollToTopButton from './_components/ScrollToTopButton'
@@ -30,11 +29,10 @@ export default function Home() {
   }, [searchParams, setLanguage])
 
   const aboutRef = useRef<HTMLElement>(null)
-  const experiencesRef = useRef<HTMLElement>(null)
   const researchRef = useRef<HTMLElement>(null)
   const hobbyRef = useRef<HTMLElement>(null)
   const sectionRefs = useMemo(
-    () => [aboutRef, experiencesRef, researchRef, hobbyRef],
+    () => [aboutRef, researchRef, hobbyRef],
     [],
   )
   const activeSection = useScrollSpy(sectionRefs)
@@ -50,9 +48,6 @@ export default function Home() {
         <SectionTop />
         <Reveal>
           <SectionAbout sectionRef={aboutRef} language={language} />
-        </Reveal>
-        <Reveal>
-          <SectionExperiences sectionRef={experiencesRef} language={language} />
         </Reveal>
         <Reveal>
           <SectionResearch sectionRef={researchRef} language={language} />

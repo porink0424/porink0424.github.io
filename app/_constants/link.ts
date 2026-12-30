@@ -3,17 +3,6 @@ export const LINK = {
   TWITTER: 'https://x.com/porink0424',
   LINKEDIN: 'https://www.linkedin.com/in/daichi-kato-425813275/',
   GOOGLE_SCHOLAR: 'https://scholar.google.co.jp/citations?user=fC-k9VoAAAAJ',
-  PFN_BLOG: 'https://tech.preferred.jp/ja/blog/multi-camera-settings-application-for-4d-scan/',
-  PFN_BLOG_WORK_SUITE:
-    'https://tech.preferred.jp/ja/blog/optuna-prompt-optimization-user-feedback-work-suite/',
-  PFN_BLOG_FREE_THREADING: 'https://tech.preferred.jp/ja/blog/optuna-free-threading-support/',
-  OPTUNA_MEDIUM_FREE_THREADING:
-    'https://medium.com/optuna/overview-of-python-free-threading-v3-13t-support-in-optuna-ad9ab62a11ba',
-  METALIFE: 'https://metalife.co.jp/',
-  REVERSI: 'https://github.com/porink0424/reversi-bot',
-  REVERSI_DEMO: 'https://porink0424.github.io/reversi-bot-front/',
-  PYTRIS: 'https://github.com/porink0424/py-tris',
-  PYCAML: 'https://github.com/porink0424/pycaml',
   YANS_2023_LINK: 'https://twitter.com/yans_official/status/1697173190198587895',
   YANS_2024_LINK: 'https://x.com/yans_official/status/1831294210328404262',
   HANDBALL_LINK:
@@ -27,8 +16,6 @@ export const LINK = {
   COGSCI_2024_PAPER: 'https://escholarship.org/uc/item/25s574wc',
   JSAI_2024_PAPER:
     'https://www.jstage.jst.go.jp/article/pjsai/JSAI2024/0/JSAI2024_4A1GS603/_article/-char/ja',
-  KAKUSEI: 'https://kakusei.aist.go.jp/',
-  TTT: 'https://todaitotexas.com/',
   MITOU_INNOVATOR: 'https://scrapbox.io/mitou-meikan/%E5%8A%A0%E8%97%A4_%E5%A4%A7%E5%9C%B0',
   MITOU_ADVANCED: 'https://www.ipa.go.jp/jinzai/mitou/advanced/2024/gaiyou-mr-1.html',
 } as const

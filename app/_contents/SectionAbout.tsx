@@ -1,14 +1,17 @@
 import { LANGUAGES } from '../_constants/language'
+import { LINK } from '../_constants/link'
 
 export const SECTION_ABOUT = {
   profile: {
     [LANGUAGES.EN]: [
       '**Name** : Daichi Kato (加藤 大地)',
       '**Affiliation** : Preferred Networks, Inc., Tokyo, Japan',
+      '**Occupation** : Software Engineer',
     ],
     [LANGUAGES.JP]: [
       '名前 : 加藤 大地 (Daichi Kato)',
       '所属 : Preferred Networks',
+      '職種 : ソフトウェアエンジニア',
     ],
   },
   history: {
@@ -59,6 +62,22 @@ export const SECTION_ABOUT = {
       },
     ],
   },
+  awards: [
+    {
+      period: '2024–2025',
+      title: {
+        [LANGUAGES.EN]: `[Mitou Innovator — IPA Mitou Advanced Project](${LINK.MITOU_INNOVATOR})`,
+        [LANGUAGES.JP]: `[未踏イノベータ — IPA 未踏アドバンスト事業](${LINK.MITOU_INNOVATOR})`,
+      },
+    },
+    {
+      period: `[2023](${LINK.YANS_2023_LINK}) & [2024](${LINK.YANS_2024_LINK})`,
+      title: {
+        [LANGUAGES.EN]: 'Excellence Award — YANS Hackathon',
+        [LANGUAGES.JP]: '優秀賞 — NLP若手の会 (YANS) ハッカソン',
+      },
+    },
+  ],
   skills: {
     [LANGUAGES.EN]: [
       {

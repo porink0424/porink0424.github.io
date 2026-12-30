@@ -2,12 +2,12 @@ import { LANGUAGES } from '../_constants/language'
 import { LINK } from '../_constants/link'
 
 export const SECTION_RESEARCH = {
-  interest: {
+  topic: {
     [LANGUAGES.EN]: [
       {
         title: 'Emergent Communication',
         contents: [
-          'I am researching "Emergent Communication" field, where I analyze artificially generated languages by having agents composed of neural networks talk to each other.',
+          'I studied the structure of languages that emerge through interactions between neural network agents.',
         ],
       },
     ],
@@ -15,7 +15,7 @@ export const SECTION_RESEARCH = {
       {
         title: '言語創発',
         contents: [
-          'ニューラルネットワークで構成されたエージェント同士に会話させ、人工的に発生させた言語を解析する「創発言語」の分野を研究しています。',
+          'ニューラルネットワークを用いたエージェント間の相互作用から創発する言語の構造について研究しました。',
         ],
       },
     ],
