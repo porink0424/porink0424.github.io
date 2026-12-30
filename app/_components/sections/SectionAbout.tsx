@@ -26,20 +26,33 @@ function SectionAbout({ language, sectionRef }: Props) {
           <SnsIcons />
         </div>
 
-        <div className='space-y-4'>
-          <h3 className='text-lg font-medium'>History</h3>
-          <ol className='divide-y divide-line'>
-            {SECTION_ABOUT.history[language].map(({ title, period }, index) => (
-              <li
-                key={index}
-                className='grid grid-cols-1 py-2.5 sm:grid-cols-[10.5rem,1fr] sm:gap-4'
-              >
-                <span className='text-sm leading-7 text-fg-subtle tabular-nums'>{period}</span>
-                <span className='text-[15px] leading-7'>{title}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        {[
+          { heading: 'History', entries: SECTION_ABOUT.history[language] },
+          {
+            heading: 'Honors & Awards',
+            entries: SECTION_ABOUT.awards.map(({ period, title }) => ({
+              period,
+              title: title[language],
+            })),
+          },
+        ].map(({ heading, entries }) => (
+          <div key={heading} className='space-y-4'>
+            <h3 className='text-lg font-medium'>{heading}</h3>
+            <ol className='divide-y divide-line'>
+              {entries.map(({ title, period }) => (
+                <li
+                  key={title}
+                  className='grid grid-cols-1 py-2.5 sm:grid-cols-[10.5rem,1fr] sm:gap-4'
+                >
+                  <span className='text-sm leading-7 text-fg-subtle tabular-nums'>
+                    {parseText(period)}
+                  </span>
+                  <span className='text-[15px] leading-7'>{parseText(title)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
 
         <div className='space-y-6'>
           <h3 className='text-lg font-medium'>Skills</h3>

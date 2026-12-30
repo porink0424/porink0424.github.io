@@ -17,8 +17,8 @@ function SectionResearch({ language, sectionRef }: Props) {
 
         {[
           {
-            subSection: 'Interest',
-            data: SECTION_RESEARCH.interest[language],
+            subSection: 'Research Topic',
+            data: SECTION_RESEARCH.topic[language],
           },
           {
             subSection: 'Publications',
