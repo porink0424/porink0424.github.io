@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='ja' className={`${inter.variable} ${notoSansJp.variable}`}>
+    <html lang='en' className={`${inter.variable} ${notoSansJp.variable}`}>
       <head>
         <meta charSet='utf-8' />
         <meta property='og:site_name' content="Daichi Kato's Portfolio" />

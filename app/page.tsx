@@ -20,7 +20,9 @@ function LanguageFromUrl() {
 
   useEffect(() => {
     const lang = searchParams.get(PARAMS.LANG)
-    setLanguage(lang === LANGUAGES.JP ? LANGUAGES.JP : LANGUAGES.EN)
+    const language = lang === LANGUAGES.JP ? LANGUAGES.JP : LANGUAGES.EN
+    setLanguage(language)
+    document.documentElement.lang = language === LANGUAGES.JP ? 'ja' : 'en'
   }, [searchParams, setLanguage])
 
   return null
