@@ -1,6 +1,7 @@
 'use client'
 
 import { useAtom, useAtomValue } from 'jotai'
+import Image from 'next/image'
 import React, { useCallback } from 'react'
 import { activeSectionAtom, menuOpenAtom } from '../_stores/atoms'
 import { SECTIONS } from '../_constants/sections'
@@ -31,7 +32,11 @@ function Header() {
           }}
           className='flex items-center gap-3'
         >
-          <img
+          <Image
+            width={36}
+            height={36}
+            unoptimized
+            loading='eager'
             src='/top.jpg'
             alt='Daichi Kato'
             className='h-9 w-9 rounded-full border border-line object-cover'
