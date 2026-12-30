@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import React, { useEffect, useState } from 'react'
 import SnsIcons from '../SnsIcons'
 
@@ -17,7 +18,11 @@ function SectionTop() {
           mounted ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
         }`}
       >
-        <img
+        <Image
+          width={96}
+          height={96}
+          unoptimized
+          priority
           src='/top.jpg'
           alt='Daichi Kato'
           className='h-20 w-20 rounded-full border border-line object-cover sm:h-24 sm:w-24'
