@@ -1,42 +1,33 @@
 # porink0424-portfolio
 
-## Stacks Summary
+[Daichi Kato’s portfolio](https://porink0424.github.io/) is available in [English](https://porink0424.github.io/) and [Japanese](https://porink0424.github.io/?lang=jp).
 
-- Next.js
-- TypeScript
-- ESLint & Prettier
-  - base: [eslint-config-airbnb](https://www.npmjs.com/package/eslint-config-airbnb)
-- Tailwind CSS
-- [Mantine](https://mantine.dev/)
-- [tabler-icons-react](https://tabler-icons-react.vercel.app/)
-- [Jotai](https://jotai.org/)
-- [react-use-scrollspy](https://github.com/Purii/react-use-scrollspy)
+## Tech stack
 
-## Pre-requirements
+- Next.js 15 (App Router and static export), React and TypeScript
+- Tailwind CSS for styling
+- Jotai for client-side state
+- ESLint with Next.js and Airbnb rules, plus Prettier
 
-```bash
-❯ node --version
-v20.8.1
+## Local development
 
-❯ yarn --version
-1.22.19
-```
+Use Node.js 24.x and Yarn Classic 1.22.x.
 
-## Getting Started
-
-Run the development server:
-
-```bash
+```sh
+yarn install --frozen-lockfile
 yarn dev
 ```
 
-Build the app for production:
+Open [localhost:3000](http://localhost:3000/). Edit the English and Japanese content in [app/_contents](app/_contents) and shared links in [app/_constants/link.ts](app/_constants/link.ts).
 
-```bash
+## Build and deployment
+
+```sh
+yarn lint
 yarn build
 ```
 
-and, output will be in `./out` directory.
+The production build writes static files to `out/`. On each push to `main`, [GitHub Actions](.github/workflows/gh-pages.yml) builds the site and pushes the output to the `gh-pages` branch for GitHub Pages to publish.
 
 ## TODO
 
